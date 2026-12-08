@@ -28,10 +28,9 @@ links-and-networks
 ````{grid-item-card} Settings that live on content
 :link: settings-on-content
 :link-type: doc
+:footer: Start here.
 
 Why the settings are a behavior on the site root rather than a control panel, and what that costs.
-+++
-Start here.
 ````
 
 ````{grid-item-card} Links and networks

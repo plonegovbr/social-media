@@ -120,6 +120,11 @@ exclude_patterns = []
 
 suppress_warnings = []
 
+# sphinx-design: every card now uses the explicit :header:/:footer: options or
+# the card-header/card-footer directives, so stop scanning for the deprecated
+# ^^^/+++ separators.
+sd_card_legacy_separators = False
+
 
 # -- Options for HTML output -------------------------------------------------
 
