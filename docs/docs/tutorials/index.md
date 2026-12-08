@@ -27,10 +27,9 @@ add-social-links-to-a-site
 ````{grid-item-card} Add social links to a site
 :link: add-social-links-to-a-site
 :link-type: doc
+:footer: Start here.
 
 Run the development site, add a link to the site's profiles, put them in order, and show some of them on a page with a Follow Us block.
-+++
-Start here.
 ````
 `````
 

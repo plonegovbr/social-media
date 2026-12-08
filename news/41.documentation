@@ -1,0 +1,1 @@
+Replaced the deprecated sphinx-design card separators with the explicit `:footer:` option, and turned off the legacy separator syntax in the documentation build, so the `design.card_legacy` warning is gone. @ericof

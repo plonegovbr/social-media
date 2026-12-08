@@ -36,45 +36,40 @@ Install {doc}`the backend <how-to-guides/install>` first, then {doc}`the fronten
 ````{grid-item-card} 🎓 Tutorial
 :link: tutorials/add-social-links-to-a-site
 :link-type: doc
+:footer: Start here if the package is new to you.
 
 Add social links to a development site and show them on a page.
-+++
-Start here if the package is new to you.
 ````
 
 ````{grid-item-card} 🛠️ How-to guides
 :link: how-to-guides/index
 :link-type: doc
+:footer: Directions toward a result.
 
 Install the packages, set the links, add a network, style the icons.
-+++
-Directions toward a result.
 ````
 
 ````{grid-item-card} 💡 Concepts
 :link: concepts/index
 :link-type: doc
+:footer: Understanding, away from the keyboard.
 
 Why the settings live on content, and why networks live in the frontend.
-+++
-Understanding, away from the keyboard.
 ````
 
 ````{grid-item-card} 📖 Reference
 :link: reference/index
 :link-type: doc
+:footer: Technical description of the machinery.
 
 The behaviors, the REST API, the profiles, and everything the Volto add-on registers.
-+++
-Technical description of the machinery.
 ````
 
 ````{grid-item-card} 🎨 Storybook
 :link: https://plonegovbr.github.io/social-media/storybook/
+:footer: Built from this repository and published beside these pages.
 
 Every component the Volto add-on ships, rendered with its props.
-+++
-Built from this repository and published beside these pages.
 ````
 `````
 
