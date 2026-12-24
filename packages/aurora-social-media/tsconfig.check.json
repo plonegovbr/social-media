@@ -1,0 +1,18 @@
+{
+  // The package's own code, without its tests and its stories: those are
+  // checked with `tsconfig.json` in the editor, and with the app's Storybook.
+  "extends": "./tsconfig.json",
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": [
+    "node_modules",
+    "build",
+    "coverage",
+    "stories",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.stories.tsx",
+    ".storybook",
+    "setupTesting.ts",
+    "vitest.config.ts"
+  ]
+}

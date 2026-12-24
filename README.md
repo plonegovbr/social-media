@@ -23,7 +23,7 @@
 
 </div>
 
-Social media links, sharing settings, and meta tags for Plone sites, edited on content and shown by Volto.
+Social media links, sharing settings, and meta tags for Plone sites, edited on content and shown by Volto and Plone Aurora.
 
 📖 **[Read the documentation](https://plonegovbr.github.io/social-media/)**
 
@@ -41,20 +41,20 @@ An editor keeps the site's social media profiles in an ordered list on the site 
 
 ## Documentation 📚
 
-Full documentation lives in [`docs/`](./docs) and is published at [plonegovbr.github.io/social-media](https://plonegovbr.github.io/social-media/).
+Full documentation lives in [`docs/`](https://github.com/plonegovbr/social-media/tree/main/docs) and is published at [plonegovbr.github.io/social-media](https://plonegovbr.github.io/social-media/).
 
-- **Start here:** [Add social links to a site](./docs/docs/tutorials/add-social-links-to-a-site.md) — run the development site, and change what every page shows.
-- **How-to guides:** [installing the backend](./docs/docs/how-to-guides/install.md) and [the frontend](./docs/docs/how-to-guides/install-the-frontend.md), [setting the site's links](./docs/docs/how-to-guides/set-the-site-links.md), [giving a section its own](./docs/docs/how-to-guides/give-a-section-its-own-links.md), [adding a network](./docs/docs/how-to-guides/configure-networks.md).
-- **Concepts:** [settings that live on content](./docs/docs/concepts/settings-on-content.md), [links and networks](./docs/docs/concepts/links-and-networks.md).
-- **Reference:** [behaviors](./docs/docs/reference/behaviors.md), [REST API](./docs/docs/reference/rest-api.md), [profiles](./docs/docs/reference/profiles.md), [Volto add-on](./docs/docs/reference/frontend.md).
+- **Start here:** [Add social links to a site](https://github.com/plonegovbr/social-media/blob/main/docs/docs/tutorials/add-social-links-to-a-site.md) — run the development site, and change what every page shows.
+- **How-to guides:** [installing the backend](https://github.com/plonegovbr/social-media/blob/main/docs/docs/how-to-guides/install.md) and [the frontend](https://github.com/plonegovbr/social-media/blob/main/docs/docs/how-to-guides/install-the-frontend.md), [setting the site's links](https://github.com/plonegovbr/social-media/blob/main/docs/docs/how-to-guides/set-the-site-links.md), [giving a section its own](https://github.com/plonegovbr/social-media/blob/main/docs/docs/how-to-guides/give-a-section-its-own-links.md), [adding a network](https://github.com/plonegovbr/social-media/blob/main/docs/docs/how-to-guides/configure-networks.md).
+- **Concepts:** [settings that live on content](https://github.com/plonegovbr/social-media/blob/main/docs/docs/concepts/settings-on-content.md), [links and networks](https://github.com/plonegovbr/social-media/blob/main/docs/docs/concepts/links-and-networks.md).
+- **Reference:** [behaviors](https://github.com/plonegovbr/social-media/blob/main/docs/docs/reference/behaviors.md), [REST API](https://github.com/plonegovbr/social-media/blob/main/docs/docs/reference/rest-api.md), [profiles](https://github.com/plonegovbr/social-media/blob/main/docs/docs/reference/profiles.md), [Volto add-on](https://github.com/plonegovbr/social-media/blob/main/docs/docs/reference/frontend.md).
 
 ## Install in your project 🔧
 
-Both packages are installed separately, and a site needs both: the backend stores the settings, and the frontend edits and shows them.
+The backend package is installed separately from the frontend ones, and a site needs both: the backend stores the settings, and the frontend edits and shows them. Two frontends are supported: Volto, with `@plonegovbr/volto-social-media`, and Plone Aurora, with `@plonegovbr/aurora-social-media`. Both use the shared core, `@plonegovbr/social-media`, which both packages install with them.
 
 ### Backend
 
-Requires Plone 6.1 or 6.2, and Python 3.11 or later.
+Requires Plone 6.2, and Python 3.11 or later.
 
 ```shell
 uv add plonegovbr.socialmedia
@@ -64,7 +64,7 @@ Then install **Social Media support for Plone: Install** from the add-ons contro
 
 ### Frontend
 
-The add-on is developed against Volto 19.4.1.
+The Volto add-on is developed against Volto 19.9.0.
 
 Add `@plonegovbr/volto-social-media` to your `package.json`.
 
@@ -79,6 +79,10 @@ Add `@plonegovbr/volto-social-media` to your `package.json`.
 
 > [!IMPORTANT]
 > Adding the package to `dependencies` without listing it under `addons` installs the code but never registers it, so nothing is rendered.
+
+### Aurora
+
+The Aurora add-on is developed against Plone Aurora 1.0.0-alpha.39. Install it in your Aurora project with its package name, `@plonegovbr/aurora-social-media`, following the Aurora documentation for add-ons. It renders the Follow Us block and the social media tags of a page. Plone Aurora 1.0.0-alpha.39 (its `@plone/publicui` 1.0.0-alpha.20) does not render the footer links or the social links table of the edit form, and it shows a content view's links under raw field labels: see [the components page](https://plonegovbr.github.io/social-media/reference/components.html) for the side-by-side screenshots.
 
 ## Quick Start 🏁
 
@@ -121,7 +125,7 @@ Add `@plonegovbr/volto-social-media` to your `package.json`.
 2.  In a new shell session, start the frontend at http://localhost:3000/.
 
     ```shell
-    make frontend-start
+    make volto-start
     ```
 
 Voila! Your Plone site should be live and kicking! 🎉 Log in with the username `admin` and the password `admin`.
@@ -153,14 +157,16 @@ And... you're all set! Your Plone site is up and running locally! 🚀
 
 This monorepo consists of the following distinct sections:
 
-- **backend**: The Plone add-on `plonegovbr.socialmedia`, installed with uv, plus its test suite and example content.
-- **frontend**: The Volto add-on `@plonegovbr/volto-social-media`, plus its tests and Storybook stories.
+- **backend**: The Plone add-on `plonegovbr.socialmedia`, installed with uv, plus its test suite. The example content lives in the demo project, `backend/`, not in the package.
+- **packages**: The shared core `@plonegovbr/social-media`, built once and consumed by the two frontend add-ons, `@plonegovbr/volto-social-media` and `@plonegovbr/aurora-social-media`, each with its tests and stories.
+- **volto**: The Volto app that develops and tests `@plonegovbr/volto-social-media`, with its Playwright acceptance tests.
+- **aurora**: The Plone Aurora app that develops and tests `@plonegovbr/aurora-social-media`, with its Playwright acceptance tests.
 - **docs**: The Sphinx and MyST documentation published at [plonegovbr.github.io/social-media](https://plonegovbr.github.io/social-media/).
 
 ### Why this structure? 🤔
 
-- Both halves of the add-on live together, so a change to a field and the change to the widget that edits it are one commit.
-- GitHub Workflows are triggered per section, so a documentation change does not rebuild the frontend (refer to .github/workflows).
+- The backend, the shared core and both frontends live together, so a change to a field and the change to the widget that edits it are one commit.
+- GitHub Workflows are triggered per section, so a documentation change does not rebuild the frontends (refer to .github/workflows).
 - The documentation is built from the same checkout as the code it describes, so a reference page and the source it documents cannot drift between repositories.
 
 ## Code quality assurance 🧐
@@ -181,13 +187,13 @@ make format
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](https://github.com/plonegovbr/social-media/blob/main/backend/pyproject.toml) |
 | backend | `zpretty` | XML and ZCML formatting  | -- |
-| frontend | ESLint | Fixes most common frontend issues | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Format JS and Typescript code  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Format Styles (css, less, sass)  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| frontend | ESLint | Fixes most common frontend issues | [`volto/.eslintrc.js`](https://github.com/plonegovbr/social-media/blob/main/volto/.eslintrc.js) |
+| frontend | prettier | Format JS and Typescript code  | [`.prettierrc`](https://github.com/plonegovbr/social-media/blob/main/.prettierrc) |
+| frontend | Stylelint | Format Styles (css, less, sass)  | [`volto/.stylelintrc`](https://github.com/plonegovbr/social-media/blob/main/volto/.stylelintrc) |
 
-Formatters can also be run within the `backend` or `frontend` folders.
+Formatters can also be run within the `backend`, `volto` or `aurora` folders.
 
 ### Linting the codebase
 
@@ -199,16 +205,16 @@ make lint
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](https://github.com/plonegovbr/social-media/blob/main/backend/pyproject.toml) |
 | backend | Pyroma | Checks Python package metadata  | -- |
 | backend | check-python-versions | Checks Python version information  | -- |
 | backend | `zpretty` | Checks XML and ZCML formatting  | -- |
-| frontend | ESLint | Checks JS / Typescript lint | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | TypeScript | Checks the add-on's types, leaving out tests and stories | [`tsconfig.json`](./frontend/packages/volto-social-media/tsconfig.json) |
-| frontend | prettier | Check JS / Typescript formatting  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| frontend | ESLint | Checks JS / Typescript lint | [`volto/.eslintrc.js`](https://github.com/plonegovbr/social-media/blob/main/volto/.eslintrc.js) |
+| frontend | TypeScript | Checks the add-ons' types, leaving out tests and stories | [`tsconfig.json`](https://github.com/plonegovbr/social-media/blob/main/packages/volto-social-media/tsconfig.json) |
+| frontend | prettier | Check JS / Typescript formatting  | [`.prettierrc`](https://github.com/plonegovbr/social-media/blob/main/.prettierrc) |
+| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`volto/.stylelintrc`](https://github.com/plonegovbr/social-media/blob/main/volto/.stylelintrc) |
 
-Linters can be run individually within the `backend` or `frontend` folders.
+Linters can be run individually within the `backend`, `volto` or `aurora` folders.
 
 ## Internationalization 🌐
 
@@ -220,14 +226,16 @@ make i18n
 
 ## Packages 📦
 
-This repository holds two packages, released separately and each under its own license.
+This repository holds four packages, released separately and each under its own license.
 
 | Package | Location | Registry | License |
 | ------- | -------- | -------- | ------- |
-| `plonegovbr.socialmedia` | [backend/](./backend/) | [PyPI](https://pypi.org/project/plonegovbr.socialmedia/) | GPL-2.0-only |
-| `@plonegovbr/volto-social-media` | [frontend/](./frontend/) | [npm](https://www.npmjs.com/package/@plonegovbr/volto-social-media) | MIT |
+| `plonegovbr.socialmedia` | [backend/](https://github.com/plonegovbr/social-media/tree/main/backend/) | [PyPI](https://pypi.org/project/plonegovbr.socialmedia/) | GPL-2.0-only |
+| `@plonegovbr/social-media` | [packages/social-media/](https://github.com/plonegovbr/social-media/tree/main/packages/social-media/) | [npm](https://www.npmjs.com/package/@plonegovbr/social-media) | MIT |
+| `@plonegovbr/volto-social-media` | [packages/volto-social-media/](https://github.com/plonegovbr/social-media/tree/main/packages/volto-social-media/) | [npm](https://www.npmjs.com/package/@plonegovbr/volto-social-media) | MIT |
+| `@plonegovbr/aurora-social-media` | [packages/aurora-social-media/](https://github.com/plonegovbr/social-media/tree/main/packages/aurora-social-media/) | [npm](https://www.npmjs.com/package/@plonegovbr/aurora-social-media) | MIT |
 
-The frontend package requires the backend, because everything it renders comes from what the backend serves. The backend package stores the settings on its own, but ships no Classic UI integration, so nothing shows them without the frontend.
+The frontend packages require the backend, because everything they render comes from what the backend serves. The backend package stores the settings on its own, but ships no frontend integration, so nothing shows them without one of the frontends. The core holds what the two frontends share, and is built before them.
 
 ## Credits and acknowledgements 🙏
 

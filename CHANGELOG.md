@@ -9,14 +9,14 @@
 <!-- towncrier release notes start -->
 ## 3.1.0 (2026-10-30)
 
-### Backend
+### plonegovbr.socialmedia
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 
 #### Internal
@@ -42,7 +42,7 @@ No significant changes.
 
 ## 3.0.0 (2026-09-15)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### Breaking changes:
@@ -81,7 +81,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 
 #### Feature
@@ -144,7 +144,7 @@ No significant changes.
 
 ## 3.0.0a0 (2025-11-11)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### Internal:
@@ -153,7 +153,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Breaking
 
@@ -179,14 +179,14 @@ No significant changes.
 
 ## 2.0.0 (2025-11-11)
 
-### Backend
+### plonegovbr.socialmedia
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 No significant changes.
 
@@ -202,7 +202,7 @@ No significant changes.
 
 ## 2.0.0a10 (2025-10-03)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### Bug fixes:
@@ -211,7 +211,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 No significant changes.
 
@@ -225,7 +225,7 @@ No significant changes.
 
 ## 2.0.0a9 (2025-09-28)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### New features:
@@ -240,7 +240,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Feature
 
@@ -259,7 +259,7 @@ No significant changes.
 
 ## 2.0.0a8 (2025-09-16)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### Bug fixes:
@@ -268,7 +268,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Bugfix
 
@@ -287,14 +287,14 @@ No significant changes.
 
 ## 2.0.0a7 (2025-09-15)
 
-### Backend
+### plonegovbr.socialmedia
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Internal
 
@@ -311,14 +311,14 @@ No significant changes.
 
 ## 2.0.0a6 (2025-06-04)
 
-### Backend
+### plonegovbr.socialmedia
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Bugfix
 
@@ -339,14 +339,14 @@ No significant changes.
 
 ## 2.0.0a5 (2025-04-29)
 
-### Backend
+### plonegovbr.socialmedia
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Bugfix
 
@@ -365,7 +365,7 @@ No significant changes.
 
 ## 2.0.0a4 (2025-04-25)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### New features:
@@ -376,7 +376,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Bugfix
 
@@ -397,14 +397,14 @@ No significant changes.
 
 ## 2.0.0a3 (2025-04-25)
 
-### Backend
+### plonegovbr.socialmedia
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Feature
 
@@ -432,7 +432,7 @@ No significant changes.
 
 ## 2.0.0a2 (2025-04-17)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### Internal:
@@ -441,7 +441,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Internal
 
@@ -460,7 +460,7 @@ No significant changes.
 
 ## 2.0.0a1 (2025-04-17)
 
-### Backend
+### plonegovbr.socialmedia
 
 
 #### New features:
@@ -476,7 +476,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plonegovbr/volto-social-media
 
 #### Feature
 

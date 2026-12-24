@@ -1,0 +1,95 @@
+name: Acceptance tests
+
+# The Playwright acceptance tests of one frontend: the Volto app in `volto`,
+# or the Aurora app in `aurora`, against the acceptance server of the demo
+# backend, from `backend`.
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: "Name of the frontend, for the job titles"
+        required: true
+        type: string
+      node-version:
+        type: string
+        required: true
+      working-directory:
+        type: string
+        required: true
+      frontend-url:
+        description: "Address of the frontend that the tests run against"
+        type: string
+        required: true
+      frontend-start:
+        description: "Make target, with its arguments, that starts the frontend for the tests"
+        type: string
+        required: true
+
+jobs:
+  acceptance:
+    name: "${{ inputs.name }}: Acceptance tests"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+
+    steps:
+      - name: Main checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The backend's Makefile reads the versions with repoplone, and the
+      # acceptance server runs from the backend's environment.
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+        with:
+          python-version: '3.14'
+          working-directory: '.'
+
+      - name: Install the backend
+        working-directory: ./backend
+        run: make install PYTHON_VERSION=3.14
+
+      - name: Setup codebase
+        uses: plone/meta/.github/actions/setup_frontend@2.x
+        with:
+          node-version: ${{ inputs.node-version }}
+          working-directory: ${{ inputs.working-directory }}
+
+      - name: Install Playwright browsers
+        run: make install-acceptance
+
+      - uses: JarvusInnovations/background-action@v2
+        name: Start Servers
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          run: |
+            make -C ../backend acceptance-backend-start &
+            make ${{ inputs.frontend-start }} &
+
+          wait-on: |
+            http-get://localhost:55001/plone/++api++/@site
+            ${{ inputs.frontend-url }}
+
+          tail: true # true = stderr,stdout
+
+          log-output-resume: stderr
+
+          wait-for: 10m
+
+          log-output: stderr,stdout # same as true
+
+          log-output-if: failure
+
+      - name: Run acceptance tests
+        run: make ci-acceptance-test
+
+      # Upload Playwright report and traces
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-acceptance-report-${{ inputs.name }}
+          path: |
+            ${{ inputs.working-directory }}/playwright-report
+            ${{ inputs.working-directory }}/acceptance/results

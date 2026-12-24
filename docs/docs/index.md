@@ -14,7 +14,7 @@ Social media links, sharing settings, and meta tags for Plone sites, edited on c
 An editor keeps the site's profiles in an ordered list on the site root.
 Every page shows them as icons, in the footer or in a Follow Us block, and carries the head tags that tell social networks how to render it when shared.
 
-**Status:** alpha, tested with Plone 6.1 and 6.2, and with Volto 19.4.1.
+**Status:** alpha, tested with Plone 6.2, and with Volto 19.9.0.
 {doc}`reference/compatibility` has the full matrix.
 
 ```{warning}
@@ -94,9 +94,9 @@ A footer slot, a Follow Us block, a view widget, and components to render the li
 
 | | |
 |---|---|
-| Plone | 6.1 or 6.2 |
+| Plone | 6.2 |
 | Python | 3.11 to 3.14 |
-| Frontend | Volto, developed against 19.4.1 |
+| Frontend | Volto, developed against 19.9.0; Plone Aurora, developed against 1.0.0-alpha.39 |
 
 ```{toctree}
 :caption: Tutorials

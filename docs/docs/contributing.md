@@ -16,7 +16,11 @@ The repository is a monorepo holding both packages and this documentation.
 | Path | Holds |
 |---|---|
 | `backend/` | `plonegovbr.socialmedia` |
-| `frontend/packages/volto-social-media/` | `@plonegovbr/volto-social-media` |
+| `packages/volto-social-media/` | `@plonegovbr/volto-social-media` |
+| `packages/social-media/` | `@plonegovbr/social-media`, the shared core |
+| `packages/aurora-social-media/` | `@plonegovbr/aurora-social-media` |
+| `volto/` | The Volto app that develops the Volto add-on |
+| `aurora/` | The Plone Aurora app that develops the Aurora add-on |
 | `docs/` | This documentation |
 
 Report problems and propose changes on [GitHub](https://github.com/plonegovbr/social-media).
@@ -49,7 +53,7 @@ make backend-start
 In a second terminal, start the frontend at `http://localhost:3000`.
 
 ```shell
-make frontend-start
+make volto-start
 ```
 
 Log in with the username `admin` and the password `admin`.
@@ -66,22 +70,21 @@ Or run one of them.
 
 ```shell
 make backend-test
-make frontend-test
+make volto-test
 ```
 
 To see the backend's test coverage, run the following commands.
 
 ```shell
 cd backend
-make test-coverage
+make test
 ```
 
 To check the types of the frontend add-on, run the following commands.
 The check leaves out tests and stories.
 
 ```shell
-cd frontend
-pnpm typecheck
+make lint
 ```
 
 ## Format and lint
@@ -99,7 +102,6 @@ Every component has stories next to its source, in `*.stories.tsx` files.
 Start Storybook at `http://localhost:6006`.
 
 ```shell
-cd frontend
 make storybook-start
 ```
 
@@ -131,8 +133,8 @@ Every change carries a news fragment, in the folder of the part it changes.
 | Part | Folder |
 |---|---|
 | The repository | `news/` |
-| `plonegovbr.socialmedia` | `backend/news/` |
-| `@plonegovbr/volto-social-media` | `frontend/packages/volto-social-media/news/` |
+| `plonegovbr.socialmedia` | `news/` |
+| `@plonegovbr/volto-social-media` | `packages/volto-social-media/news/` |
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+new-network.feature`.
 Its type is one of `breaking`, `feature`, `bugfix`, `internal`, `documentation`, or `tests`.

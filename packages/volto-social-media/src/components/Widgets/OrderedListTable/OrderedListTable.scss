@@ -1,0 +1,77 @@
+/**
+ * The ordered list widget's table.
+ *
+ * Imported by the component rather than the theme: the widget renders on
+ * content edit forms and in the block sidebar, whichever theme the site uses,
+ * and only what it imports itself is sure to be there.
+ */
+.social-media-ordered-list {
+  margin-bottom: var(--social-media-ordered-list-gap, 12px);
+}
+
+/** The table, kept off the edges of the form it sits in. */
+.social-media-ordered-list__body {
+  padding-inline: var(--social-media-ordered-list-inline-padding, 1rem);
+}
+
+/** A row's drag handle: the grip, without a button's chrome. */
+.social-media-ordered-list__handle {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  /* Without it a touch screen scrolls the page instead of dragging. */
+  touch-action: none;
+}
+
+/** The row being dragged, lifted over the rows it passes. */
+.social-media-ordered-list__dragging {
+  position: relative;
+  z-index: 1;
+  background: var(--social-media-ordered-list-dragging-bg, #edf1f2);
+}
+
+/** The one row an empty list has. */
+.social-media-ordered-list__empty {
+  color: var(--social-media-ordered-list-muted, rgb(0 0 0 / 60%));
+}
+
+/**
+ * The widget in the sidebar -- a block's settings, or a content form's fields
+ * -- where there is less room.
+ */
+.sidebar-container .social-media-ordered-list {
+  .social-media-ordered-list__body {
+    padding-inline: 0;
+  }
+
+  /*
+   * The network column's label, which its icons make redundant. `id` is the
+   * network's field, in a social link and in a Follow Us block's network
+   * alike. Hidden from sight only: a screen reader still names the column.
+   */
+  .social-media-ordered-list__header--id
+    .social-media-ordered-list__header-label,
+  .social-media-ordered-list__order-label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /*
+   * The buttons without a border. A basic button draws it as an inset
+   * box-shadow, which Volto removes inside `#main` and modals only, and the
+   * sidebar is outside both. The focus outline is left alone.
+   */
+  .ui.basic.button.social-media-ordered-list__add,
+  .ui.basic.button.social-media-ordered-list__action {
+    border: none;
+    box-shadow: none;
+  }
+}

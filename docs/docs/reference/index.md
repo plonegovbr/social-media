@@ -35,6 +35,7 @@ profiles
 :maxdepth: 1
 
 frontend
+components
 ```
 
 ## Support

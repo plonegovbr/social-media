@@ -1,7 +1,7 @@
 [project]
-name = "plonegovbr.socialmedia"
+name = "demo"
 dynamic = ["version"]
-description = "Social media components for Plone and Volto"
+description = "Demo project of plonegovbr.socialmedia: a Plone site to develop and try the social media add-on, with example content for Volto and Aurora."
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
@@ -17,7 +17,6 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
     "Framework :: Plone",
-    "Framework :: Plone :: 6.1",
     "Framework :: Plone :: 6.2",
     "Framework :: Plone :: Addon",
     "Operating System :: OS Independent",
@@ -29,6 +28,7 @@ classifiers = [
 ]
 dependencies = [
     "Products.CMFPlone",
+    "plonegovbr.socialmedia",
     "plone.api",
     "plone.restapi",
     "plone.volto",
@@ -37,20 +37,46 @@ dependencies = [
 [project.optional-dependencies]
 test = [
     "horse-with-no-namespace",
+    "plone.app.contenttypes",
+    "plone.app.robotframework",
     "plone.app.testing",
     "plone.restapi[test]",
     "pytest",
     "pytest-cov",
     "pytest-plone>=1.1.0",
-    "mypy",
+]
+# The documentation in ../docs builds with the virtual environment of this app
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    # the screenshots of ../docs, taken by ../docs/scripts/capture_screenshots.py
+    "playwright",
+    "plone-sphinx-theme>=1.4.1",
+    # required by sphinxcontrib.httpexample, remove when it migrates to
+    # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
 ]
 
 [project.urls]
 Homepage = "https://github.com/plonegovbr/social-media"
-PyPI = "https://pypi.org/project/plonegovbr.socialmedia"
 Source = "https://github.com/plonegovbr/social-media"
 Tracker = "https://github.com/plonegovbr/social-media/issues"
-
 
 [project.entry-points."plone.autoinclude.plugin"]
 target = "plone"
@@ -59,7 +85,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/plonegovbr/socialmedia/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -74,81 +100,16 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/plonegovbr"]
-
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/plonegovbr/social-media/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking changes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "New features:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bug fixes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Tests"
-showcontent = true
+packages = ["src/demo"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py311"
 line-length = 88
 fix = true
 lint.select = [
-    # flake8-2020
-    "YTT",
-    # flake8-bandit
-    "S",
-    # flake8-bugbear
-    "B",
-    # flake8-builtins
-    "A",
-    # flake8-comprehensions
-    "C4",
-    # flake8-debugger
-    "T10",
-    # flake8-simplify
-    "SIM",
-    # mccabe
-    "C90",
-    # pycodestyle
-    "E", "W",
-    # pyflakes
-    "F",
-    # pygrep-hooks
-    "PGH",
-    # pyupgrade
-    "UP",
-    # ruff
-    "RUF",
+    "YTT", "S", "B", "A", "C4", "T10", "SIM", "C90", "E", "W", "F", "PGH", "UP", "RUF",
 ]
 lint.ignore = [
-    # DoNotAssignLambda
     "E731",
 ]
 
@@ -167,27 +128,16 @@ preview = true
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "RUF001", "S101"]
 
-[tool.check-manifest]
-ignore = [
-    ".editorconfig",
-    ".flake8",
-    "dependabot.yml",
-    "mx.ini",
-]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source_pkgs = ["demo", "tests"]
+branch = true
+parallel = true
 
 [tool.mypy]
 namespace_packages = true
 explicit_package_bases = true
 mypy_path = "src"
 ignore_missing_imports = true
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-
-[tool.coverage.run]
-source_pkgs = ["plonegovbr.socialmedia", "tests"]
-branch = true
-parallel = true
-omit = [
-  "src/plonegovbr/socialmedia/locales/*.py",
-]

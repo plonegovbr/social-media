@@ -1,6 +1,6 @@
-from plonegovbr.socialmedia.testing import ACCEPTANCE_TESTING
-from plonegovbr.socialmedia.testing import FUNCTIONAL_TESTING
-from plonegovbr.socialmedia.testing import INTEGRATION_TESTING
+from demo.testing import ACCEPTANCE_TESTING
+from demo.testing import FUNCTIONAL_TESTING
+from demo.testing import INTEGRATION_TESTING
 from pytest_plone import fixtures_factory
 
 

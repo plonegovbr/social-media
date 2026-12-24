@@ -1,0 +1,27 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="demo"
+    >
+
+  <!-- The example content of the Volto frontend. It depends on the add-on. -->
+  <genericsetup:registerProfile
+      name="volto"
+      title="Social Media demo: Volto content"
+      description="Example content for the Volto frontend of social-media."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/volto"
+      post_handler=".setuphandlers.create_example_content"
+      />
+
+  <!-- The example content of the Aurora frontend. It depends on the add-on. -->
+  <genericsetup:registerProfile
+      name="aurora"
+      title="Social Media demo: Aurora content"
+      description="Example content for the Aurora frontend of social-media."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      post_handler=".setuphandlers.create_example_content"
+      />
+
+</configure>

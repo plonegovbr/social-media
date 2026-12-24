@@ -1,0 +1,57 @@
+{
+  "name": "@plonegovbr/social-media",
+  "version": "1.0.0-alpha.0",
+  "description": "The social media logic shared by the Volto and Aurora add-ons of social-media for Plone: the networks, the links and the settings. No UI.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "plone",
+    "social-media",
+    "typescript"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/plonegovbr/social-media#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plonegovbr/social-media.git",
+    "directory": "packages/social-media"
+  },
+  "bugs": {
+    "url": "https://github.com/plonegovbr/social-media/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@plone/types": "workspace:*",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.12"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  }
+}

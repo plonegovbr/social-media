@@ -1,0 +1,1 @@
+New add-on `@plonegovbr/aurora-social-media` for the Plone Aurora frontend. It offers the same data as the Volto add-on: the Follow Us block, the social networks and their icons, and the social media tags of a page. Plone Aurora 1.0.0-alpha.20 does not show the footer links, the social links table or the links of a content view yet. @ericof

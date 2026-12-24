@@ -20,15 +20,15 @@ The frontend reads what the backend package serves, and shows nothing without it
 
 | | |
 |---|---|
-| Volto | Developed against 19.4.1 |
+| Volto | Developed against 19.9.0 |
 | React | 18 |
 | Also needs | `react-intl`, `react-redux` 8 |
 
 ## Add the add-on
 
-A [Cookieplone](https://github.com/plone/cookieplone) project has an add-on package of its own under `frontend/packages/`, and that package is where the project's add-ons are declared.
+A [Cookieplone](https://github.com/plone/cookieplone) project declares its add-ons in the package of its frontend that holds them.
 
-1.  Edit `frontend/packages/<your-addon>/package.json`, naming `@plonegovbr/volto-social-media` in **both** keys.
+1.  Edit the `package.json` of your project's add-on package, naming `@plonegovbr/volto-social-media` in **both** keys.
 
     ```json
     {
@@ -47,13 +47,13 @@ A [Cookieplone](https://github.com/plone/cookieplone) project has an add-on pack
 2.  Install.
 
     ```shell
-    make frontend-install
+    make volto-install
     ```
 
 3.  Start.
 
     ```shell
-    make frontend-start
+    make volto-start
     ```
 
 If your project has no add-on package of its own, add the name to the `addons` list in `volto.config.js` instead.

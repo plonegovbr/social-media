@@ -1,34 +1,96 @@
+spec_version = "2"
+
 [repository]
 name = "social-media"
 changelog = "CHANGELOG.md"
 version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/plonegovbr/social-media"
-compose = ["docker-compose.yml"]
+description = "Social media links and sharing for Plone, in Volto and Aurora sites."
+documentation_url = "https://plonegovbr.github.io/social-media/"
+keywords = ["plone", "volto", "volto-addon", "aurora", "aurora-addon", "social-media"]
 
 [repository.towncrier]
+# The heading of the repository itself in CHANGELOG.md
 section = "Project"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "plonegovbr.socialmedia"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
+changelog_package = "plonegovbr.socialmedia"
+
+[[app]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plonegovbr/volto-social-media"
+
+[[app]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plonegovbr/aurora-social-media"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "plonegovbr.socialmedia"
+path = "packages/plonegovbr-socialmedia"
 code_path = "src/plonegovbr/socialmedia"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
-base_package = "Products.CMFPlone"
-publish = true
+changelog = "packages/plonegovbr-socialmedia/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "plonegovbr.socialmedia"
+towncrier.settings = "packages/plonegovbr-socialmedia/pyproject.toml"
+apps = ["backend"]
 
-[frontend.package]
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
 name = "@plonegovbr/volto-social-media"
-path = "frontend/packages/volto-social-media"
+path = "packages/volto-social-media"
 code_path = "src"
-changelog = "frontend/packages/volto-social-media/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-social-media/towncrier.toml"
-base_package = "@plone/volto"
-publish = true
+changelog = "packages/volto-social-media/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plonegovbr/volto-social-media"
+towncrier.settings = "packages/volto-social-media/towncrier.toml"
+apps = ["volto"]
 
-[cookieplone]
-template = "project"
-template_version = "a83957d67a92031ad7f79b150c66349e3e662eef"
-generated_date = "2025-04-16 00:13:45"
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plonegovbr/aurora-social-media"
+path = "packages/aurora-social-media"
+code_path = "."
+changelog = "packages/aurora-social-media/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plonegovbr/aurora-social-media"
+towncrier.settings = "packages/aurora-social-media/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node"
+name = "@plonegovbr/social-media"
+path = "packages/social-media"
+code_path = "src"
+changelog = "packages/social-media/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plonegovbr/social-media"
+towncrier.settings = "packages/social-media/towncrier.toml"
+apps = ["volto", "aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"

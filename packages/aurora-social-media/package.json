@@ -1,0 +1,89 @@
+{
+  "name": "@plonegovbr/aurora-social-media",
+  "version": "1.0.0-alpha.0",
+  "description": "Social media links and sharing for Plone Aurora: the Aurora counterpart of @plonegovbr/volto-social-media.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "aurora",
+    "aurora-addon",
+    "plone",
+    "social-media",
+    "react"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/plonegovbr/social-media#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plonegovbr/social-media.git",
+    "directory": "packages/aurora-social-media"
+  },
+  "bugs": {
+    "url": "https://github.com/plonegovbr/social-media/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "config",
+    "components",
+    "hooks",
+    "icons",
+    "helpers",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "check:ts": "tsc --project tsconfig.check.json"
+  },
+  "dependencies": {
+    "@plonegovbr/social-media": "workspace:*"
+  },
+  "peerDependencies": {
+    "@plone/aurora": ">=1.0.0-alpha.39 <2",
+    "@plone/client": ">=2.0.0-alpha.17 <3",
+    "@plone/components": ">=5.0.0-alpha.10 <6",
+    "@plone/icons": ">=1.0.0-alpha.7 <2",
+    "@plone/quanta": ">=1.0.0-alpha.10 <2",
+    "@plone/registry": ">=4.0.0-alpha.12 <5",
+    "@plone/types": ">=3.0.0-alpha.17 <4",
+    "react": "^19.2.0",
+    "react-aria-components": ">=1.22.1 <2",
+    "react-dom": "^19.2.0",
+    "react-i18next": ">=15.4.1 <16",
+    "react-router": ">=8.5.0"
+  },
+  "devDependencies": {
+    "@plone/aurora": "catalog:",
+    "@plone/client": "catalog:",
+    "@plone/components": "catalog:",
+    "@plone/icons": "catalog:",
+    "@plone/quanta": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest-axe": "^3.5.9",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "i18next": "catalog:",
+    "jest-axe": "^10.0.0",
+    "jsdom": "^28.1.0",
+    "react": "catalog:",
+    "react-aria-components": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "react-router": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

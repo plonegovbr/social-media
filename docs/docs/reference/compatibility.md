@@ -31,10 +31,9 @@ The backend test suite runs for every combination below, against the latest rele
 | Plone | Python 3.11 | Python 3.12 | Python 3.13 | Python 3.14 |
 |---|---|---|---|---|
 | 6.2 | Tested | Tested | Tested | Tested |
-| 6.1 | Tested | Tested | Tested | Tested |
 
 The matrix is defined in [`.github/workflows/backend.yml`](https://github.com/plonegovbr/social-media/blob/main/.github/workflows/backend.yml).
-The package's metadata declares `Framework :: Plone :: 6.1` and `Framework :: Plone :: 6.2`.
+The package's metadata declares `Framework :: Plone :: 6.2`.
 
 ## Frontend
 
@@ -42,7 +41,8 @@ Code analysis, type checks, internationalization checks, and unit tests for the 
 
 | Dependency | Version |
 |---|---|
-| Volto | 19.4.1 |
+| Volto | 19.9.0 |
+| Plone Aurora | 1.0.0-alpha.39, for `@plonegovbr/aurora-social-media` |
 | Node.js | 24 |
 | React | 18, as a peer dependency |
 
@@ -54,6 +54,7 @@ A Volto release that changes that component needs the shadow brought up to date.
 | Interface | Status |
 |---|---|
 | Volto | Supported. |
+| Plone Aurora | Supported, with known gaps: see {doc}`components`. |
 | Classic UI | Not supported. The package ships no Classic UI integration. |
 
 ## Translations
@@ -66,5 +67,5 @@ A Volto release that changes that component needs the shadow brought up to date.
 ## Changelogs
 
 -   [Repository changelog](https://github.com/plonegovbr/social-media/blob/main/CHANGELOG.md).
--   [`plonegovbr.socialmedia` changelog](https://github.com/plonegovbr/social-media/blob/main/backend/CHANGELOG.md).
--   [`@plonegovbr/volto-social-media` changelog](https://github.com/plonegovbr/social-media/blob/main/frontend/packages/volto-social-media/CHANGELOG.md).
+-   [`plonegovbr.socialmedia` changelog](https://github.com/plonegovbr/social-media/blob/main/packages/plonegovbr-socialmedia/CHANGELOG.md).
+-   [`@plonegovbr/volto-social-media` changelog](https://github.com/plonegovbr/social-media/blob/main/packages/volto-social-media/CHANGELOG.md).

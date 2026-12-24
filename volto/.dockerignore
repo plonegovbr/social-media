@@ -1,0 +1,10 @@
+*.log
+build
+cache
+core
+Dockerfile
+node_modules
+acceptance
+playwright-report
+test-results
+.storybook-build
