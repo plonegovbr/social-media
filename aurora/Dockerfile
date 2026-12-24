@@ -19,6 +19,9 @@ RUN <<EOT
     # Keep pnpm from asking to recreate `node_modules`: there's no TTY here.
     export CI=true
     pnpm install --frozen-lockfile
+    # The add-on imports the shared core, which has no build in the image until
+    # it is built here: the app's build fails to resolve its entry without it.
+    pnpm --filter @plonegovbr/social-media build
     pnpm build
     # Keep only what the server needs at runtime.
     pnpm install --prod --frozen-lockfile

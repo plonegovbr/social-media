@@ -83,7 +83,13 @@ jobs:
       # pnpm pack runs no build of its own (prepublishOnly is for npm publish),
       # so a package with a build script is built first.
       - name: Build
-        run: pnpm --filter "$PACKAGE" run --if-present build
+        run: |
+          # The add-ons import the shared core: it is built first, so their
+          # build resolves its entry, as `make install` does locally.
+          if [ "$PACKAGE" != "@plonegovbr/social-media" ]; then
+            pnpm --filter @plonegovbr/social-media run --if-present build
+          fi
+          pnpm --filter "$PACKAGE" run --if-present build
 
       # Pack from the workspace with --filter: in the package's own folder,
       # outside the app, pnpm cannot resolve the catalog: versions.
