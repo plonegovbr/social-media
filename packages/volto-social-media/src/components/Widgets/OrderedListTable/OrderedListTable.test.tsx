@@ -185,7 +185,7 @@ describe('OrderedListTable', () => {
 
     expect(
       screen.getAllByRole('columnheader').map((header) => header.textContent),
-    ).toEqual(['', 'Network', 'Title', 'Target', 'Actions']);
+    ).toEqual(['Order', 'Network', 'Title', 'Target', 'Actions']);
   });
 
   it("marks each column's header with its field", () => {

@@ -164,13 +164,19 @@ describe('OrderedObjectListWidget', () => {
   it('shows every field as a column by default', () => {
     renderWidget();
 
-    expect(headers()).toEqual(['', 'Network', 'Title', 'Target', 'Actions']);
+    expect(headers()).toEqual([
+      'Order',
+      'Network',
+      'Title',
+      'Target',
+      'Actions',
+    ]);
   });
 
   it('shows the columns a backend asks for', () => {
     renderWidget({ columns: ['title'] });
 
-    expect(headers()).toEqual(['', 'Title', 'Actions']);
+    expect(headers()).toEqual(['Order', 'Title', 'Actions']);
   });
 
   it('builds the item schema from a registered utility, given props and intl', () => {
@@ -189,14 +195,20 @@ describe('OrderedObjectListWidget', () => {
 
     renderWidget({ schema: undefined, schemaName: 'testLinks' });
 
-    expect(headers()).toEqual(['', 'Network', 'Name', 'Target', 'Actions']);
+    expect(headers()).toEqual([
+      'Order',
+      'Network',
+      'Name',
+      'Target',
+      'Actions',
+    ]);
     expect(method.mock.calls[0][0].props.id).toBe('social_links');
   });
 
   it('shows its rows rather than failing when no schema has fields', () => {
     renderWidget({ schema: { type: 'array', items: { type: 'object' } } });
 
-    expect(headers()).toEqual(['', 'Actions']);
+    expect(headers()).toEqual(['Order', 'Actions']);
     expect(document.querySelectorAll('tr[data-row]')).toHaveLength(2);
   });
 
@@ -226,13 +238,13 @@ describe('SocialLinksWidget', () => {
   it('summarizes a link by its network and title', () => {
     renderWidget({}, SocialLinksWidget);
 
-    expect(headers()).toEqual(['', 'Network', 'Title', 'Actions']);
+    expect(headers()).toEqual(['Order', 'Network', 'Title', 'Actions']);
   });
 
   it('shows the columns a backend asks for instead', () => {
     renderWidget({ columns: ['href'] }, SocialLinksWidget);
 
-    expect(headers()).toEqual(['', 'Target', 'Actions']);
+    expect(headers()).toEqual(['Order', 'Target', 'Actions']);
   });
 
   it('shows a network by its icon, named with its title', () => {
@@ -309,7 +321,21 @@ describe('SocialLinksWidget', () => {
       SocialLinksWidget,
     );
 
-    expect(headers()).toEqual(['', 'Network', 'Title', 'Actions']);
+    expect(headers()).toEqual(['Order', 'Network', 'Title', 'Actions']);
     expect(firstRow()).toEqual(['', 'GitHub', 'GitHub', '']);
+  });
+
+  it('uses the socialMedia schema when the backend sends no schema name', () => {
+    // A field that the backend serves without `widgetProps` has no schema
+    // name: the social links widget names the schema itself.
+    config.registerUtility({
+      name: 'socialMedia',
+      type: 'schema',
+      method: socialMediaSchema,
+    });
+
+    renderWidget({ schema: undefined }, SocialLinksWidget);
+
+    expect(headers()).toEqual(['Order', 'Network', 'Title', 'Actions']);
   });
 });

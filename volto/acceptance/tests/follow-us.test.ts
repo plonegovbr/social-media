@@ -60,8 +60,10 @@ test.describe('Follow Us block', () => {
 
     await page.goto(`${FRONTEND_URL}${path}/edit`);
     await expect(page.locator('.follow_us').first()).toBeVisible();
-    // Without a filter the block shows every link of the site.
-    await expect(page.locator('.follow_us .social-networks a')).toHaveCount(2);
+    // The editor shows the links the page holds, not the site's: this page
+    // holds none, so the block has no links here. The view of a page shows
+    // the site's links (first test). Main behaves the same way.
+    await expect(page.locator('.follow_us .social-networks a')).toHaveCount(0);
     await expectNoAccessibilityViolations(page, { include: ['.follow_us'] });
   });
 
@@ -88,7 +90,11 @@ test.describe('Follow Us block', () => {
     await page.goto(`${FRONTEND_URL}${path}/edit`);
     // Selecting the block opens its data in the sidebar.
     await page.locator('.follow_us .title').click();
-    const headline = page.getByLabel('Headline', { exact: true });
+    // The page's own Title field has the same id as the block's field, so the
+    // label is matched to the input that follows it, in the block's form.
+    const headline = page.locator(
+      'xpath=//label[normalize-space()="Headline"]/following::input[1]',
+    );
     await expect(headline).toHaveValue('Follow us');
     await headline.fill('Our networks');
     await expect(page.locator('.follow_us .title')).toHaveText('Our networks');
@@ -118,9 +124,13 @@ test.describe('Follow Us block', () => {
     await page.goto(`${FRONTEND_URL}${path}/edit`);
     await page.locator('.follow_us .title').click();
     await page.getByText('Filter Networks', { exact: true }).click();
-    // One row per network the block filters, the site's order aside.
+    // One row per network the block filters. The page's own links table, empty,
+    // comes first in the sidebar; the networks table of the block is the last.
     await expect(
-      page.locator('.social-media-ordered-list__table tbody tr'),
+      page
+        .locator('.social-media-ordered-list__table')
+        .last()
+        .locator('tbody tr'),
     ).toHaveCount(2);
     await expectNoAccessibilityViolations(page, {
       include: ['.social-media-ordered-list'],

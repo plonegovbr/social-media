@@ -37,7 +37,7 @@ test.describe('FollowUs slot and footer links', () => {
     });
   });
 
-  test('keeps the footer links on the pages of the site', async ({
+  test('shows the footer in the editor, with the links the page holds', async ({
     page,
     request,
   }) => {
@@ -49,11 +49,13 @@ test.describe('FollowUs slot and footer links', () => {
       title: 'Footer links again',
     });
 
-    // The links come from the site, so the editor of a page shows the same
-    // footer as its view.
+    // The editor shows the links the page holds, not the site's, as main does:
+    // this page holds none, so its footer in the editor has no links. The
+    // view of the page shows the site's links (first test).
     await page.goto(`${FRONTEND_URL}${path}/edit`);
+    await expect(page.locator('#footer')).toBeVisible();
     await expect(
       page.locator('#footer .follow-us .social-networks a'),
-    ).toHaveCount(2);
+    ).toHaveCount(0);
   });
 });

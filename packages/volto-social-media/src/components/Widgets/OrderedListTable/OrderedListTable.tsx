@@ -172,10 +172,12 @@ const Frame = ({
     <Table compact className="social-media-ordered-list__table">
       <Table.Header>
         <Table.Row>
-          <Table.HeaderCell
-            collapsing
-            aria-label={intl.formatMessage(messages.columnOrder)}
-          />
+          <Table.HeaderCell collapsing>
+            {/* Hidden from sight: the column is the handles' order. */}
+            <span className="social-media-ordered-list__order-label">
+              {intl.formatMessage(messages.columnOrder)}
+            </span>
+          </Table.HeaderCell>
           {columns.map((name) => (
             <Table.HeaderCell
               key={name}

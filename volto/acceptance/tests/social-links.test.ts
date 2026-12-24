@@ -24,11 +24,19 @@ function linksTable(page: Page) {
   return page.locator('.social-media-ordered-list__table');
 }
 
-/** Opens the Social Media tab of the content form, where the links are. */
+/**
+ * Opens the Social Media section of the content form, where the links are.
+ * Volto shows the fieldsets of a page as accordions in the sidebar.
+ */
 async function openSocialMediaTab(page: Page) {
-  await page
-    .locator('.tabular.menu .item', { hasText: 'Social Media' })
-    .click();
+  const title = page
+    .locator('.accordion .title', { hasText: 'Social Media' })
+    .first();
+  // Volto may open the section already: a click would close it again.
+  const isOpen = await title.evaluate((el) => el.classList.contains('active'));
+  if (!isOpen) {
+    await title.click();
+  }
 }
 
 test.describe('Social links edit widget', () => {
@@ -53,9 +61,14 @@ test.describe('Social links edit widget', () => {
     // Add a link: a network, a title and a target
     await page.getByRole('button', { name: 'Add Link', exact: true }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('combobox', { name: 'Network' }).click();
-    await page.getByRole('option', { name: 'GitHub', exact: true }).click();
-    await dialog.getByLabel('Title', { exact: true }).fill('Plone on GitHub');
+    // The network is a react-select: its input is labelled, and hidden, so it
+    // is focused and opened from the keyboard.
+    await dialog.getByLabel('Network', { exact: true }).focus();
+    await page.keyboard.press('ArrowDown');
+    // react-select renders its menu items without the option role.
+    await dialog.getByText('GitHub', { exact: true }).click();
+    // The page's own Title field has the same id: the dialog's is scoped.
+    await dialog.locator('#field-title').fill('Plone on GitHub');
     await dialog
       .getByPlaceholder('No items selected')
       .fill('https://github.com/plone');
@@ -66,7 +79,7 @@ test.describe('Social links edit widget', () => {
 
     // Edit its title
     await row.getByRole('button', { name: 'Edit', exact: true }).click();
-    await dialog.getByLabel('Title', { exact: true }).fill('Plone GitHub');
+    await dialog.locator('#field-title').fill('Plone GitHub');
     await dialog.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(
       table.locator('tbody tr', { hasText: 'Plone GitHub' }),
@@ -121,10 +134,23 @@ test.describe('Social links edit widget', () => {
     const handle = rows.nth(0).getByRole('button', { name: /^Move / });
     await handle.focus();
     await page.keyboard.press('Space');
+    await expect(handle).toHaveAttribute('aria-pressed', 'true');
+    // dnd-kit starts the drag asynchronously: a key pressed straight after the
+    // pick-up can be applied before the drag exists.
+    await page.waitForTimeout(400);
     await page.keyboard.press('ArrowDown');
+    await expect(
+      page.getByText('moved over droppable area', { exact: false }),
+    ).toBeAttached();
+    // dnd-kit measures the rows after the move, asynchronously: a drop that
+    // comes straight after the key can land on the row it started from.
+    await page.waitForTimeout(300);
     await page.keyboard.press('Space');
     await expect(rows.nth(0)).toContainText('Plone on YouTube');
     await expect(rows.nth(1)).toContainText('Plone on GitHub');
+    await expectNoAccessibilityViolations(page, {
+      include: ['.social-media-ordered-list'],
+    });
 
     // The order is saved with the content.
     await page.locator('#toolbar-save').click();
@@ -140,10 +166,6 @@ test.describe('Social links edit widget', () => {
       'youtube',
       'github',
     ]);
-
-    await expectNoAccessibilityViolations(page, {
-      include: ['.social-media-ordered-list'],
-    });
   });
 });
 

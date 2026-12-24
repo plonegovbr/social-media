@@ -7,3 +7,17 @@ packages:
   # Add-ons checked out in packages/ by mrs-developer, if any
   - 'packages/*'
   - 'packages/**/packages/*'
+
+# The packages whose install scripts run, and those ignored, as the
+# package.json `pnpm` field says: pnpm reads this file, not that field, when
+# it installs in the frontend builder image.
+allowBuilds:
+  core-js: true
+  core-js-pure: true
+  es5-ext: true
+  esbuild: true
+  full-icu: true
+  lightningcss-cli: true
+  unrs-resolver: true
+ignoredBuiltDependencies:
+  - '@parcel/watcher'

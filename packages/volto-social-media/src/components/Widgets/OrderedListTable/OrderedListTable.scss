@@ -53,7 +53,8 @@
    * alike. Hidden from sight only: a screen reader still names the column.
    */
   .social-media-ordered-list__header--id
-    .social-media-ordered-list__header-label {
+    .social-media-ordered-list__header-label,
+  .social-media-ordered-list__order-label {
     position: absolute;
     overflow: hidden;
     width: 1px;

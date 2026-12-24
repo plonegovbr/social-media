@@ -189,6 +189,7 @@ export const SocialLinksWidget: React.FC<OrderedObjectListWidgetProps> = (
     cells={SOCIAL_LINK_CELLS}
     prepareRows={withNetworkTitles}
     {...props}
+    schemaName={props.schemaName ?? 'socialMedia'}
   />
 );
 

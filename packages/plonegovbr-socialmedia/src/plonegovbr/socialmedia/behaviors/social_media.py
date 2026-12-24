@@ -64,7 +64,7 @@ class ISocialMediaSettings(model.Schema):
         schema=base.OBJECT_LIST,
         default=base.OBJECT_LIST_DEFAULT_VALUE,
         required=False,
-        widget="",
+        widget="social_media_object_list",
     )
     directives.widget(
         "social_links",
