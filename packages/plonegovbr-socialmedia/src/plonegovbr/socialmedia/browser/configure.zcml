@@ -1,0 +1,17 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    i18n_domain="plonegovbr.socialmedia"
+    >
+
+  <!-- The target of the Social Media configlet. The settings are the fields
+       of the site root's edit form, so the view sends the editor there. -->
+  <browser:page
+      name="social-controlpanel"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".controlpanel.SocialControlPanel"
+      permission="cmf.ManagePortal"
+      layer="plonegovbr.socialmedia.interfaces.IBrowserLayer"
+      />
+
+</configure>

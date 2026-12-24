@@ -4,7 +4,6 @@ from persistent.list import PersistentList
 from persistent.mapping import PersistentMapping
 from plone import api
 from plone.dexterity.content import DexterityContent
-from plonegovbr.socialmedia import PACKAGE_NAME
 from plonegovbr.socialmedia import utils
 
 import Missing
@@ -13,7 +12,7 @@ import pytest
 
 COLUMN = "social_links"
 
-DEMO_PROFILE = f"{PACKAGE_NAME}:demo"
+DEMO_PROFILE = "demo:volto"
 
 
 def brain_value(obj: DexterityContent) -> object:

@@ -6,6 +6,8 @@ catalogues again every object that can hold links.
 """
 
 from plone import api
+from plone.app.testing import login
+from plone.app.testing import SITE_OWNER_NAME
 from plone.dexterity.content import DexterityContent
 from plonegovbr.socialmedia import PACKAGE_NAME
 from plonegovbr.socialmedia.upgrades.v1001 import add_social_links_column
@@ -18,7 +20,7 @@ import pytest
 
 PROFILE_ID = f"{PACKAGE_NAME}:default"
 
-DEMO_PROFILE = f"{PACKAGE_NAME}:demo"
+DEMO_PROFILE = "demo:volto"
 
 COLUMN = "social_links"
 
@@ -57,6 +59,9 @@ class TestRunningTheUpgrade:
     def _setup(self, portal, setup_tool: SetupTool):
         self.portal = portal
         self.setup_tool = setup_tool
+        # Upgrade steps run as a manager, and the step reads the private
+        # example content through the catalog.
+        login(portal.getPhysicalRoot(), SITE_OWNER_NAME)
         self.catalog = api.portal.get_tool("portal_catalog")
         self.catalog.delColumn(COLUMN)
         assert COLUMN not in self.catalog.schema()

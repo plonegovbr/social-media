@@ -2,7 +2,6 @@ from plone import api
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
 from plone.restapi.testing import RelativeSession
-from plonegovbr.socialmedia import PACKAGE_NAME
 from Products.GenericSetup.tool import SetupTool
 from zope.component.hooks import site
 
@@ -15,7 +14,7 @@ def portal(functional):
     portal = functional["portal"]
     with site(portal):
         st: SetupTool = api.portal.get_tool("portal_setup")
-        st.runAllImportStepsFromProfile(f"profile-{PACKAGE_NAME}:demo")
+        st.runAllImportStepsFromProfile("profile-demo:volto")
         transaction.commit()
         yield portal
 

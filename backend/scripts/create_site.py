@@ -27,6 +27,8 @@ def asbool(s):
 
 
 DELETE_EXISTING = asbool(os.getenv("DELETE_EXISTING"))
+# The example content of the frontend: "volto" or "aurora"
+DEMO_PROFILE = os.getenv("DEMO_PROFILE", "volto")
 EXAMPLE_CONTENT = asbool(
     os.getenv("EXAMPLE_CONTENT", "1")
 )  # Create example content by default
@@ -69,6 +71,6 @@ if site_id not in app.objectIds():
     transaction.commit()
 
     if EXAMPLE_CONTENT:
-        portal_setup.runAllImportStepsFromProfile("profile-plonegovbr.socialmedia:demo")
+        portal_setup.runAllImportStepsFromProfile(f"profile-demo:{DEMO_PROFILE}")
         transaction.commit()
     app._p_jar.sync()

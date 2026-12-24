@@ -4,7 +4,6 @@ from plone import api
 from plone.dexterity.content import DexterityContent
 from plone.restapi.interfaces import ISerializeToJsonSummary
 from plone.restapi.serializer.summary import merge_serializer_metadata_utilities_data
-from plonegovbr.socialmedia import PACKAGE_NAME
 from zope.component import getMultiAdapter
 
 import pytest
@@ -12,7 +11,7 @@ import pytest
 
 COLUMN = "social_links"
 
-DEMO_PROFILE = f"{PACKAGE_NAME}:demo"
+DEMO_PROFILE = "demo:volto"
 
 
 def test_default_metadata_field(portal):

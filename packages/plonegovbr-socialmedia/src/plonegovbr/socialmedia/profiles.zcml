@@ -13,15 +13,6 @@
       />
 
   <genericsetup:registerProfile
-      name="demo"
-      title="Social Media support for Plone: Demo content"
-      description="Create example content to showcase the new add-on"
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      directory="profiles/demo"
-      post_handler=".setuphandlers.demo.create_example_content"
-      />
-
-  <genericsetup:registerProfile
       name="uninstall"
       title="Social Media support for Plone: Uninstall"
       description="Uninstall Social Media support for Plone setup."
