@@ -20,7 +20,7 @@ The frontend reads what the backend package serves, and shows nothing without it
 
 | | |
 |---|---|
-| Volto | Developed against 19.4.1 |
+| Volto | Developed against 19.9.0 |
 | React | 18 |
 | Also needs | `react-intl`, `react-redux` 8 |
 

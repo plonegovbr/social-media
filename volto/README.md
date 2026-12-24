@@ -67,7 +67,7 @@ Every component this add-on ships is in [Storybook](https://plonegovbr.github.io
 ## Installation
 
 This add-on requires `plonegovbr.socialmedia` installed on the Plone site.
-It is developed against Volto 19.4.1.
+It is developed against Volto 19.9.0.
 
 Add `@plonegovbr/volto-social-media` to your `package.json`.
 
@@ -197,11 +197,11 @@ The decorators and loaders in `src/stories/decorators.tsx` cover what these comp
 - `withWrapper` renders a story inside Volto's own Storybook `Wrapper`, with its store, router, and translations.
 - `withState` puts state in that store, and loads the Volto lazy libraries a component needs, such as the drag-and-drop libraries of the links table.
 
-### Run Cypress tests
+### Run the Playwright tests
 
-Run each of these steps in separate terminal sessions.
+The acceptance tests run in a browser with Playwright, against a running frontend and the acceptance backend. Run each of these steps in separate terminal sessions.
 
-In the first session, start the frontend in development mode.
+In the first session, start the frontend in development mode. It must run on port 3000: the acceptance backend allows that origin only.
 
 ```shell
 make acceptance-frontend-dev-start
@@ -213,11 +213,15 @@ In the second session, start the backend acceptance server.
 make acceptance-backend-start
 ```
 
-In the third session, start the Cypress interactive test runner.
+In the third session, start the Playwright interactive runner. `make ci-acceptance-test` runs the same tests headless, as the CI does.
 
 ```shell
 make acceptance-test
 ```
+
+The Plone Aurora frontend has its own tests, in [`aurora/`](https://github.com/plonegovbr/social-media/tree/main/aurora).
+
+![The links table of a page, in the Social Media section of the Volto edit form](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/social-links-edit-volto.png)
 
 ## License
 

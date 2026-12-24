@@ -20,16 +20,18 @@
 </div>
 
 The backend package for Social Media support for Plone: the behaviors that keep a site's social media links and sharing settings on content, and serve them through plone.restapi.
-See also the frontend package [@plonegovbr/volto-social-media](https://github.com/plonegovbr/social-media/tree/main/frontend), which edits and shows them.
+See also the frontend packages [@plonegovbr/volto-social-media](https://github.com/plonegovbr/social-media/tree/main/packages/volto-social-media) for Volto and [@plonegovbr/aurora-social-media](https://github.com/plonegovbr/social-media/tree/main/packages/aurora-social-media) for Plone Aurora, which edit and show them.
+
+![The social links of the site root in the Volto edit form](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/control-panel-volto.png)
 
 ## Features
 
 - **`plonegovbr.socialmedia.settings`** — the social media settings of a site or of a section: `share_social_data`, `facebook_app_id`, and `social_links`. The installation profile enables it on the Plone Site. Any page reads the settings of the closest object that provides it, through plone.restapi's `inherit` expansion, so the frontend receives them with the page it requests.
 - **Usernames derived from the links** — `x_username` and `facebook_username` are read-only, computed from the first X and Facebook links. A username is never typed twice, and the tags built from it follow the link.
 - **`plonegovbr.socialmedia.links`** — a `social_links` field of its own for any content type, such as a speaker's profiles. The installation profile enables it on no content type.
-- **The widget is the field's decision** — both `social_links` fields ask Volto for the `social_media_object_list` widget and the `socialMedia` item schema through `frontendOptions`, which the frontend package registers.
+- **The widget is the field's decision** — both `social_links` fields name the `social_media_object_list` widget, which the frontend packages register, and the `socialMedia` schema for their items. plone.restapi reads the widget from the field itself.
 - **Replaces Plone's Social Media control panel** — installing the add-on hides that control panel, since the settings now live on the site root, and uninstalling it shows the control panel again.
-- **Example content** — the `demo` profile gives the site root four links, and enables the links behavior on `Document` with a page that uses it.
+- **Example content** — the package ships none. The demo project in `backend/` gives the site root four links, and enables the links behavior on `Document` and a person type.
 
 ### A link
 
@@ -64,7 +66,7 @@ The pages closest to this package:
 
 ## Installation
 
-Requires Plone 6.1 or 6.2, and Python 3.11 or later.
+Requires Plone 6.2, and Python 3.11 or later.
 
 Install plonegovbr.socialmedia with uv.
 
@@ -102,7 +104,7 @@ Then install **Social Media support for Plone: Install** from the add-ons contro
     make install
     ```
 
-3.  Create a Plone site with the example content.
+3.  Create a Plone site with the example content of the demo project. `DEMO_PROFILE` picks the frontend it is for: `volto` (the default) or `aurora`.
 
     ```shell
     make create-site

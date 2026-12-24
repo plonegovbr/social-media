@@ -31,10 +31,9 @@ The backend test suite runs for every combination below, against the latest rele
 | Plone | Python 3.11 | Python 3.12 | Python 3.13 | Python 3.14 |
 |---|---|---|---|---|
 | 6.2 | Tested | Tested | Tested | Tested |
-| 6.1 | Tested | Tested | Tested | Tested |
 
 The matrix is defined in [`.github/workflows/backend.yml`](https://github.com/plonegovbr/social-media/blob/main/.github/workflows/backend.yml).
-The package's metadata declares `Framework :: Plone :: 6.1` and `Framework :: Plone :: 6.2`.
+The package's metadata declares `Framework :: Plone :: 6.2`.
 
 ## Frontend
 
@@ -42,7 +41,8 @@ Code analysis, type checks, internationalization checks, and unit tests for the 
 
 | Dependency | Version |
 |---|---|
-| Volto | 19.4.1 |
+| Volto | 19.9.0 |
+| Plone Aurora | 1.0.0-alpha.39, for `@plonegovbr/aurora-social-media` |
 | Node.js | 24 |
 | React | 18, as a peer dependency |
 

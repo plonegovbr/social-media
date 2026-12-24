@@ -94,9 +94,9 @@ A footer slot, a Follow Us block, a view widget, and components to render the li
 
 | | |
 |---|---|
-| Plone | 6.1 or 6.2 |
+| Plone | 6.2 |
 | Python | 3.11 to 3.14 |
-| Frontend | Volto, developed against 19.4.1 |
+| Frontend | Volto, developed against 19.9.0; Plone Aurora, developed against 1.0.0-alpha.39 |
 
 ```{toctree}
 :caption: Tutorials

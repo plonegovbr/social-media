@@ -18,7 +18,7 @@ Everything `@plonegovbr/volto-social-media` adds to a Volto project.
 | | |
 |---|---|
 | Name | `@plonegovbr/volto-social-media` |
-| Developed against Volto | 19.4.1 |
+| Developed against Volto | 19.9.0 |
 | Peer dependencies | `react` ^18.2.0, `react-dom` ^18.2.0, `react-intl` ^3.12.1, `react-redux` ^8.1.2 |
 | Dependencies | `@plone/components`, `classnames` |
 
