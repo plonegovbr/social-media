@@ -30,7 +30,7 @@ test.describe('FollowUs slot and footer links', () => {
       footer.getByRole('link', { name: 'Facebook', exact: true }),
     ).toHaveAttribute('href', 'https://facebook.com/PloneBr');
     await expect(
-      footer.getByRole('link', { name: 'X (Twitter)', exact: true }),
+      footer.getByRole('link', { name: 'X', exact: true }),
     ).toHaveAttribute('href', 'https://x.com/ploneorgbr');
     await expectNoAccessibilityViolations(page, {
       include: ['#footer .follow-us'],

@@ -67,4 +67,4 @@ A Volto release that changes that component needs the shadow brought up to date.
 
 -   [Repository changelog](https://github.com/plonegovbr/social-media/blob/main/CHANGELOG.md).
 -   [`plonegovbr.socialmedia` changelog](https://github.com/plonegovbr/social-media/blob/main/backend/CHANGELOG.md).
--   [`@plonegovbr/volto-social-media` changelog](https://github.com/plonegovbr/social-media/blob/main/frontend/packages/volto-social-media/CHANGELOG.md).
+-   [`@plonegovbr/volto-social-media` changelog](https://github.com/plonegovbr/social-media/blob/main/packages/volto-social-media/CHANGELOG.md).

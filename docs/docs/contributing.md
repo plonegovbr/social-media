@@ -16,7 +16,7 @@ The repository is a monorepo holding both packages and this documentation.
 | Path | Holds |
 |---|---|
 | `backend/` | `plonegovbr.socialmedia` |
-| `frontend/packages/volto-social-media/` | `@plonegovbr/volto-social-media` |
+| `packages/volto-social-media/` | `@plonegovbr/volto-social-media` |
 | `docs/` | This documentation |
 
 Report problems and propose changes on [GitHub](https://github.com/plonegovbr/social-media).
@@ -132,7 +132,7 @@ Every change carries a news fragment, in the folder of the part it changes.
 |---|---|
 | The repository | `news/` |
 | `plonegovbr.socialmedia` | `backend/news/` |
-| `@plonegovbr/volto-social-media` | `frontend/packages/volto-social-media/news/` |
+| `@plonegovbr/volto-social-media` | `packages/volto-social-media/news/` |
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+new-network.feature`.
 Its type is one of `breaking`, `feature`, `bugfix`, `internal`, `documentation`, or `tests`.

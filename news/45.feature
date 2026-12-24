@@ -1,0 +1,1 @@
+The repository follows the repoplone 2 layout: the packages live in `packages/`, the backend in `backend/`, the Volto app in `volto/` and the Aurora app in `aurora/`. The demo site of the backend has a `volto` and an `aurora` profile. @ericof

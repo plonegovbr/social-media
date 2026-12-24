@@ -1,0 +1,1 @@
+The `plonegovbr.socialmedia:demo` profile is removed. The example content moved to the `demo` package of the backend, which has a `volto` and an `aurora` profile, so the add-on ships no example content. Plone 6.1 is no longer supported: the add-on supports Plone 6.2 only. @ericof

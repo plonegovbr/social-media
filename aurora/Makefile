@@ -28,9 +28,10 @@ help: ## Show this help
 ## Development
 
 .PHONY: install
-install: ## Install the dependencies of the app and of the add-on
+install: ## Install the dependencies of the app and of the add-on, and build the shared core
 	@echo "$(GREEN)==> Install$(RESET)"
 	pnpm install
+	pnpm --filter @plonegovbr/social-media build
 
 .PHONY: start
 start: ## Start the app on port 3100, against the backend's site, reloading on changes

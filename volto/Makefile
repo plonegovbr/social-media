@@ -86,7 +86,10 @@ core/packages/components/dist: $(shell find core/packages/components/src -type f
 	pnpm --filter @plone/components build
 
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+../packages/social-media/dist: $(shell find ../packages/social-media/src -type f)
+	pnpm --filter @plonegovbr/social-media build
+
+build-deps: core/packages/registry/dist core/packages/components/dist ../packages/social-media/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Sync i18n

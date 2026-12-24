@@ -61,7 +61,7 @@ test.describe('Follow Us block', () => {
     });
 
     await page.goto(
-      `${process.env.FRONTEND_URL || 'http://localhost:3100'}${path}/edit`,
+      `${process.env.FRONTEND_URL || 'http://localhost:3100'}/@@edit${path}`,
     );
     await expect(page.locator('.follow_us').first()).toBeVisible();
     await expect(page.locator('.follow_us a')).toHaveCount(2);

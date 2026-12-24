@@ -16,7 +16,7 @@
     "start": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto start",
     "start:prod": "pnpm --filter @plone/volto start:prod",
     "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
-    "build:deps": "pnpm --filter @plone/registry --filter @plone/components build",
+    "build:deps": "pnpm --filter @plone/registry --filter @plone/components --filter @plonegovbr/social-media build",
     "i18n": "pnpm --filter @plonegovbr/volto-social-media i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
     "test": "pnpm --filter @plonegovbr/social-media exec vitest run && pnpm --filter @plonegovbr/volto-social-media exec vitest run",
     "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/{social-media,volto-social-media}/src/**/*.{js,jsx,ts,tsx}'",

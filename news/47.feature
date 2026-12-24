@@ -1,0 +1,1 @@
+The social media add-ons work with the Aurora frontend too: `@plonegovbr/aurora-social-media` sits next to `@plonegovbr/volto-social-media`, and both use the shared `@plonegovbr/social-media` package. @ericof

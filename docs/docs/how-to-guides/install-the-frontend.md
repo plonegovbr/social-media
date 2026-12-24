@@ -26,9 +26,9 @@ The frontend reads what the backend package serves, and shows nothing without it
 
 ## Add the add-on
 
-A [Cookieplone](https://github.com/plone/cookieplone) project has an add-on package of its own under `frontend/packages/`, and that package is where the project's add-ons are declared.
+A [Cookieplone](https://github.com/plone/cookieplone) project declares its add-ons in the package of its frontend that holds them.
 
-1.  Edit `frontend/packages/<your-addon>/package.json`, naming `@plonegovbr/volto-social-media` in **both** keys.
+1.  Edit the `package.json` of your project's add-on package, naming `@plonegovbr/volto-social-media` in **both** keys.
 
     ```json
     {

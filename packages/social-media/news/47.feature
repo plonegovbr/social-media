@@ -1,0 +1,1 @@
+New package `@plonegovbr/social-media` with the logic that the Volto and Aurora add-ons share: the social networks, the settings and their inheritance, the ordered lists, and the social media schema. The package has no user interface. @ericof

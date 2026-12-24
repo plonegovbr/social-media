@@ -66,10 +66,10 @@ describe('blocks', () => {
 describe('slots', () => {
   beforeEach(resetRegistry);
 
-  it('registers the FollowUs component in the followUs slot', () => {
+  it('registers the FollowUs component in the footer slot', () => {
     installSlots(config);
-    expect(config.getSlotComponents('followUs')).toContain('FollowUs');
-    const [slot] = config.getSlotComponent('followUs', 'FollowUs');
+    expect(config.getSlotComponents('footer')).toContain('FollowUs');
+    const [slot] = config.getSlotComponent('footer', 'FollowUs');
     expect(slot.component).toBe(FollowUs);
   });
 });

@@ -10,7 +10,7 @@ describe('install', () => {
     config.set('utilities', {} as never);
     install(config);
     expect(config.blocks.blocksConfig.followUsBlock).toBeDefined();
-    expect(config.getSlotComponents('followUs')).toContain('FollowUs');
+    expect(config.getSlotComponents('footer')).toContain('FollowUs');
     expect(config.getUtilities({ type: 'socialNetwork' }).length).toBe(25);
     expect(config.getUtilities({ type: 'rootContentSubRequest' }).length).toBe(
       1,
