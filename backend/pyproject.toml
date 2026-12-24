@@ -52,7 +52,7 @@ docs = [
     "myst-parser",
     # the screenshots of ../docs, taken by ../docs/scripts/capture_screenshots.py
     "playwright",
-    "plone-sphinx-theme>=1.4.1",
+    "plone-sphinx-theme>=1.4.3",
     # required by sphinxcontrib.httpexample, remove when it migrates to
     # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
     "setuptools",
