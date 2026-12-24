@@ -50,6 +50,9 @@ jobs:
       - name: Install Dependencies
         shell: bash
         run: |
+          # The documentation builds with the root virtual environment, which
+          # carries the documentation tools only after install-docs
+          make -C "${GITHUB_WORKSPACE}/backend" install-docs
           make install
 
       - name: Check for broken links

@@ -54,6 +54,7 @@ A Volto release that changes that component needs the shadow brought up to date.
 | Interface | Status |
 |---|---|
 | Volto | Supported. |
+| Plone Aurora | Supported, with known gaps: see {doc}`components`. |
 | Classic UI | Not supported. The package ships no Classic UI integration. |
 
 ## Translations
@@ -66,5 +67,5 @@ A Volto release that changes that component needs the shadow brought up to date.
 ## Changelogs
 
 -   [Repository changelog](https://github.com/plonegovbr/social-media/blob/main/CHANGELOG.md).
--   [`plonegovbr.socialmedia` changelog](https://github.com/plonegovbr/social-media/blob/main/backend/CHANGELOG.md).
+-   [`plonegovbr.socialmedia` changelog](https://github.com/plonegovbr/social-media/blob/main/packages/plonegovbr-socialmedia/CHANGELOG.md).
 -   [`@plonegovbr/volto-social-media` changelog](https://github.com/plonegovbr/social-media/blob/main/packages/volto-social-media/CHANGELOG.md).

@@ -65,6 +65,10 @@ test: ## Run the unit tests
 ci-test: ## Run the unit tests in CI
 	CI=1 pnpm test --run
 
+.PHONY: i18n
+i18n: ## Sync i18n: Aurora has no message catalogue of its own, so there is nothing to sync
+	@echo "Aurora has no locales of its own: its strings are not in a catalogue"
+
 ## Storybook
 
 .PHONY: storybook-start

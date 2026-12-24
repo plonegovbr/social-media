@@ -1,8 +1,8 @@
 # Components side by side
 
-This page shows each component of the social media support as Volto and as Plone Aurora render it. The pictures are taken by `docs/scripts/capture_screenshots.py` on the acceptance site, so they show the same content in both frontends.
+This page shows each component of the social media support as Volto and as Plone Aurora render it. The pictures are taken by `docs/scripts/capture_screenshots.py` on the acceptance site, so they show the same content in both frontends, except where a known gap is marked.
 
-Where a frontend does not render a component yet, its cell says so and gives the reason. These are the known gaps of Plone Aurora 1.0.0-alpha.20 with `@plone/publicui` 1.0.0-alpha.20, `@plone/layout` alpha.28 and `@plone/cmsui` alpha.26.
+Where a frontend does not render a component yet, its cell says so and gives the reason. These are the known gaps of Plone Aurora 1.0.0-alpha.39 with `@plone/publicui` 1.0.0-alpha.20, `@plone/layout` alpha.28 and `@plone/cmsui` alpha.26.
 
 ## Follow Us block
 

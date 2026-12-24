@@ -47,13 +47,13 @@ A [Cookieplone](https://github.com/plone/cookieplone) project declares its add-o
 2.  Install.
 
     ```shell
-    make frontend-install
+    make volto-install
     ```
 
 3.  Start.
 
     ```shell
-    make frontend-start
+    make volto-start
     ```
 
 If your project has no add-on package of its own, add the name to the `addons` list in `volto.config.js` instead.

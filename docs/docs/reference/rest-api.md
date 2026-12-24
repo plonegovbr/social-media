@@ -121,6 +121,8 @@ A successful request answers `204 No Content`.
 `x_username` and `facebook_username` are read-only.
 They are computed from `social_links` each time the settings are read.
 
+The sample responses on this page come from the demo project, with its `demo:volto` profile. The public package ships no example content.
+
 ## Links of a content object
 
 A content object with the `plonegovbr.socialmedia.links` behavior serves its links at the top level of its own response.

@@ -22,7 +22,7 @@
 The backend package for Social Media support for Plone: the behaviors that keep a site's social media links and sharing settings on content, and serve them through plone.restapi.
 See also the frontend packages [@plonegovbr/volto-social-media](https://github.com/plonegovbr/social-media/tree/main/packages/volto-social-media) for Volto and [@plonegovbr/aurora-social-media](https://github.com/plonegovbr/social-media/tree/main/packages/aurora-social-media) for Plone Aurora, which edit and show them.
 
-![The social links of the site root in the Volto edit form](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/control-panel-volto.png)
+![The social links of the site root in the Volto edit form](https://raw.githubusercontent.com/plonegovbr/social-media/main/docs/docs/_static/screenshots/control-panel-volto.png)
 
 ## Features
 

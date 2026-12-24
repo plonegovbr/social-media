@@ -4,7 +4,7 @@ The shared core of Social Media support for Plone: the catalogue of networks, th
 
 It is consumed by [`@plonegovbr/volto-social-media`](https://github.com/plonegovbr/social-media/tree/main/packages/volto-social-media) and [`@plonegovbr/aurora-social-media`](https://github.com/plonegovbr/social-media/tree/main/packages/aurora-social-media), and it works with the settings that [`plonegovbr.socialmedia`](https://github.com/plonegovbr/social-media/tree/main/backend) stores on the site.
 
-![The social networks of a site, as icons of the Follow Us block](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/follow-us-volto.png)
+![The social networks of a site, as icons of the Follow Us block](https://raw.githubusercontent.com/plonegovbr/social-media/main/docs/docs/_static/screenshots/follow-us-volto.png)
 
 ## What it exports
 

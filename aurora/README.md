@@ -4,7 +4,7 @@ The Plone Aurora app that develops and tests [`@plonegovbr/aurora-social-media`]
 
 The Volto counterpart is the app in [`volto/`](https://github.com/plonegovbr/social-media/tree/main/volto).
 
-![The Follow Us block in the Plone Aurora app](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/follow-us-aurora.png)
+![The Follow Us block in the Plone Aurora app](https://raw.githubusercontent.com/plonegovbr/social-media/main/docs/docs/_static/screenshots/follow-us-aurora.png)
 
 ## Requirements
 
@@ -53,7 +53,7 @@ make ci-acceptance-test
 
 Start the app before the acceptance tests, and point them at it with `FRONTEND_URL`: `make start` for the development server, or `PORT=3101 pnpm start:prod` for the production bundle.
 
-The known gaps of Plone Aurora 1.0.0-alpha.20 are marked `test.fixme` in the acceptance tests, with their symptom. The [components page](https://plonegovbr.github.io/social-media/reference/components.html) shows them side by side with Volto.
+The known gaps of Plone Aurora 1.0.0-alpha.39 (`@plone/publicui` 1.0.0-alpha.20) are marked `test.fixme` in the acceptance tests, with their symptom. The [components page](https://plonegovbr.github.io/social-media/reference/components.html) shows them side by side with Volto.
 
 ## Layout
 

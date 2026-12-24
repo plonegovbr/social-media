@@ -4,7 +4,7 @@ Social media support for Volto: the links of a site and of a page, the Follow Us
 
 The add-on needs [`plonegovbr.socialmedia`](https://github.com/plonegovbr/social-media/tree/main/backend) installed on the Plone site, which stores the links. It depends on the shared core [`@plonegovbr/social-media`](https://github.com/plonegovbr/social-media/tree/main/packages/social-media), and its Plone Aurora counterpart is [`@plonegovbr/aurora-social-media`](https://github.com/plonegovbr/social-media/tree/main/packages/aurora-social-media).
 
-![The footer of a Volto site, with the site's social links](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/footer-volto.png)
+![The footer of a Volto site, with the site's social links](https://raw.githubusercontent.com/plonegovbr/social-media/main/docs/docs/_static/screenshots/footer-volto.png)
 
 ## What it renders
 

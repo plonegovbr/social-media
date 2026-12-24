@@ -84,7 +84,7 @@ The social media profiles of one content object, such as a speaker or an organiz
 | `social_links` | `JSONField` | `[]` | The links, as {ref}`reference-behaviors-value` describes. |
 
 The `default` profile enables it on no content type.
-The `demo` profile enables it on `Document`, as {doc}`profiles` lists.
+The `demo:volto` and `demo:aurora` profiles enable it on `Document`, as {doc}`profiles` lists.
 
 (reference-behaviors-value)=
 

@@ -45,7 +45,7 @@ Leave it running.
 In a second terminal, from the same directory, start the frontend.
 
 ```shell
-make frontend-start
+make volto-start
 ```
 
 When the frontend is ready, open `http://localhost:3000` in your browser.

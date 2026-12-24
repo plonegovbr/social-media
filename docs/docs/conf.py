@@ -93,6 +93,8 @@ linkcheck_ignore = [
     r"^/_static/",
     # Ignore pages that require authentication
     r"https://github.com/plonegovbr/social-media/issues/new",  # requires auth
+    # Ignore the package changelogs at their new paths: main has them only after this layout is merged
+    r"https://github.com/plonegovbr/social-media/blob/main/packages/[^/]+/CHANGELOG\.md",
     # Ignore pages that block non-browser clients
     r"https://www\.npmjs\.com/package/",  # answers 403 to anything but a browser
     # Ignore github.com pages with anchors

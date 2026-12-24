@@ -221,7 +221,7 @@ make acceptance-test
 
 The Plone Aurora frontend has its own tests, in [`aurora/`](https://github.com/plonegovbr/social-media/tree/main/aurora).
 
-![The links table of a page, in the Social Media section of the Volto edit form](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/social-links-edit-volto.png)
+![The links table of a page, in the Social Media section of the Volto edit form](https://raw.githubusercontent.com/plonegovbr/social-media/main/docs/docs/_static/screenshots/social-links-edit-volto.png)
 
 ## License
 

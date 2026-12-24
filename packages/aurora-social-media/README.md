@@ -4,16 +4,16 @@ Social media support for Plone Aurora: the Follow Us block, the footer links, th
 
 The add-on needs [`plonegovbr.socialmedia`](https://github.com/plonegovbr/social-media/tree/main/backend) installed on the Plone site, and the shared core [`@plonegovbr/social-media`](https://github.com/plonegovbr/social-media/tree/main/packages/social-media), which it depends on. The Volto counterpart is [`@plonegovbr/volto-social-media`](https://github.com/plonegovbr/social-media/tree/main/packages/volto-social-media).
 
-![The Follow Us block in Plone Aurora](https://raw.githubusercontent.com/plonegovbr/social-media/issues-45-46-47/docs/docs/_static/screenshots/follow-us-aurora.png)
+![The Follow Us block in Plone Aurora](https://raw.githubusercontent.com/plonegovbr/social-media/main/docs/docs/_static/screenshots/follow-us-aurora.png)
 
 ## What it renders
 
 - **Follow Us block** — the networks the block allows, in the site's order, as icons with their titles.
 - **Social networks** — the icons of the site's networks, from the same catalogue of networks as Volto.
 - **Social media tags** — the Open Graph and Twitter tags of a page, from the site's settings.
-- **Footer slot** — the site's links, registered in the `footer` slot. Plone Aurora 1.0.0-alpha.20 does not render that slot yet.
+- **Footer slot** — the site's links, registered in the `footer` slot. Plone Aurora 1.0.0-alpha.39 (`@plone/publicui` 1.0.0-alpha.20) does not render that slot yet.
 
-Plone Aurora 1.0.0-alpha.20 does not render these yet, and the add-on's tests mark them as known gaps:
+Plone Aurora 1.0.0-alpha.39 (`@plone/publicui` 1.0.0-alpha.20) does not render these yet, and the add-on's tests mark them as known gaps:
 
 - the footer links, in the footer the publicui renders;
 - the social links table of a page's edit form, which the sidebar does not show;

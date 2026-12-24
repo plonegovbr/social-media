@@ -16,7 +16,7 @@ myst:
 | Profile | Title | Applied by |
 |---|---|---|
 | `plonegovbr.socialmedia:default` | Social Media support for Plone: Install | Installing the add-on |
-| `plonegovbr.socialmedia:demo` | Social Media support for Plone: Demo content | The integrator, explicitly |
+| `demo:volto` and `demo:aurora` (demo project only) | Demo content for each frontend | The integrator, explicitly |
 | `plonegovbr.socialmedia:uninstall` | Social Media support for Plone: Uninstall | Uninstalling the add-on |
 
 The package declares a `plone.autoinclude.plugin` entry point with the target `plone`, so Plone loads its ZCML without an `<include />`.
@@ -36,7 +36,7 @@ It applies the following.
 The third step hides Plone's own **Social Media** control panel from {guilabel}`Site Setup`.
 Its view, `@@social-controlpanel`, stays registered.
 
-## `plonegovbr.socialmedia:demo`
+## The demo profiles (demo project only)
 
 Example content.
 Version `1000`; it declares no dependency.
@@ -44,7 +44,7 @@ Version `1000`; it declares no dependency.
 It applies the following.
 
 -   The `plonegovbr.socialmedia.links` behavior, on the `Document` content type.
--   A post-handler, `plonegovbr.socialmedia.setuphandlers.demo.create_example_content`, which imports the content in `setuphandlers/examplecontent` with `plone.exportimport`.
+-   A post-handler, `demo.setuphandlers.create_example_content`, which imports the content in `backend/src/demo/examplecontent` with `plone.exportimport`.
 
 The imported content is:
 
