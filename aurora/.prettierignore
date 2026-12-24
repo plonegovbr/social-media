@@ -1,0 +1,9 @@
+node_modules
+.react-router
+build
+.storybook-build
+acceptance/results
+playwright-report
+coverage
+dist
+.plone

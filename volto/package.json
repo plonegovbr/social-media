@@ -39,7 +39,9 @@
     "@kitconcept/volto-light-theme": "^8.0.0-alpha.32"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.64.1",
+    "@types/node": "24.13.4",
     "mrs-developer": "^2.2.0"
   },
   "pnpm": {
@@ -68,7 +70,6 @@
     "onlyBuiltDependencies": [
       "core-js",
       "core-js-pure",
-      "cypress",
       "es5-ext",
       "esbuild",
       "full-icu",

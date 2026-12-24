@@ -1,6 +1,10 @@
 *.log
 build
 cache
-cypress
+core
 Dockerfile
 node_modules
+acceptance
+playwright-report
+test-results
+.storybook-build

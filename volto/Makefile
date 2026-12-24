@@ -161,13 +161,22 @@ acceptance-backend-start: ## Start backend acceptance server
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
 	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
 
+# The acceptance backend (see `acceptance-backend-start`), and the Volto
+# frontend under test (see `acceptance-frontend-dev-start`).
+API_PATH ?= http://127.0.0.1:55001/plone
+FRONTEND_URL ?= http://localhost:3000
+
+.PHONY: install-acceptance
+install-acceptance: ## Install the Chromium browser used by the Playwright acceptance tests
+	pnpm exec playwright install --with-deps chromium
+
 .PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
-	pnpm --filter @plone/volto exec cypress open --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx}'
+acceptance-test: ## Start the Playwright acceptance tests in interactive (UI) mode
+	API_PATH="$(API_PATH)" FRONTEND_URL="$(FRONTEND_URL)" pnpm exec playwright test --ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
-	pnpm --filter @plone/volto exec cypress run --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx}'
+ci-acceptance-test: ## Run the Playwright acceptance tests in headless mode for CI
+	API_PATH="$(API_PATH)" FRONTEND_URL="$(FRONTEND_URL)" PLAYWRIGHT_HTML_OPEN=never pnpm exec playwright test --reporter=list,html
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
