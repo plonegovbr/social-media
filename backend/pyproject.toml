@@ -43,7 +43,7 @@ test = [
     "plone.restapi[test]",
     "pytest",
     "pytest-cov",
-    "pytest-plone>=1.1.0",
+    "pytest-plone>=1.1.1",
 ]
 # The documentation in ../docs builds with the virtual environment of this app
 docs = [
