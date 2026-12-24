@@ -1,0 +1,14 @@
+{
+  "name": "@plonegovbr/aurora-social-media",
+  "version": "1.0.0-alpha.0",
+  "description": "Social media links and sharing for Plone Aurora: the Aurora counterpart of @plonegovbr/volto-social-media.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "aurora",
+    "aurora-addon",
+    "plone",
+    "social-media",
+    "react"
+  ]
+}
