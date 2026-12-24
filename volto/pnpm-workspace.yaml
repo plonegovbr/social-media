@@ -8,17 +8,16 @@ packages:
   - 'packages/*'
   - 'packages/**/packages/*'
 
-# The packages whose install scripts run, and those ignored, as the
-# package.json `pnpm` field says: pnpm reads this file, not that field, when
-# it installs in the frontend builder image.
+# The build scripts pnpm may run, as pnpm 11 reads them: the same packages as
+# `pnpm.onlyBuiltDependencies` in package.json, which pnpm 11 no longer reads.
+# The packages set to `false` are the ones whose build script is ignored.
 allowBuilds:
+  '@parcel/watcher': false
   core-js: true
   core-js-pure: true
+  cypress: false
   es5-ext: true
   esbuild: true
   full-icu: true
   lightningcss-cli: true
   unrs-resolver: true
-ignoredBuiltDependencies:
-  - '@parcel/watcher'
-  - cypress
