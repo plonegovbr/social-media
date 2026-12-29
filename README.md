@@ -82,7 +82,7 @@ Add `@plonegovbr/volto-social-media` to your `package.json`.
 
 ### Aurora
 
-The Aurora add-on is developed against Plone Aurora 1.0.0-alpha.39. Install it in your Aurora project with its package name, `@plonegovbr/aurora-social-media`, following the Aurora documentation for add-ons. It renders the Follow Us block and the social media tags of a page. Plone Aurora 1.0.0-alpha.39 (its `@plone/publicui` 1.0.0-alpha.20) does not render the footer links or the social links table of the edit form, and it shows a content view's links under raw field labels: see [the components page](https://plonegovbr.github.io/social-media/reference/components.html) for the side-by-side screenshots.
+The Aurora add-on is developed against Plone Aurora 1.0.0-alpha.40. Install it in your Aurora project with its package name, `@plonegovbr/aurora-social-media`, following the Aurora documentation for add-ons. It renders the Follow Us block and the social media tags of a page. Plone Aurora 1.0.0-alpha.39 (its `@plone/publicui` 1.0.0-alpha.20) does not render the footer links or the social links table of the edit form, and it shows a content view's links under raw field labels: see [the components page](https://plonegovbr.github.io/social-media/reference/components.html) for the side-by-side screenshots.
 
 ## Quick Start 🏁
 

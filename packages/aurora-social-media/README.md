@@ -23,7 +23,7 @@ The [components page](https://plonegovbr.github.io/social-media/reference/compon
 
 ## Install
 
-The add-on is developed against Plone Aurora 1.0.0-alpha.39, with `@plone/aurora` 1.0.0-alpha.39 and the `@plone/*` packages of its catalog. Add it to the dependencies of your Aurora app, and register it in the app's `registry.config.ts`:
+The add-on is developed against Plone Aurora 1.0.0-alpha.40, with `@plone/aurora` 1.0.0-alpha.40 and the `@plone/*` packages of its catalog. Add it to the dependencies of your Aurora app, and register it in the app's `registry.config.ts`:
 
 ```typescript
 import { addons } from '@plone/aurora/registry.config';

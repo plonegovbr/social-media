@@ -1,0 +1,1 @@
+The Follow Us block is documented for the `@blocks-schema` endpoint of Plone Aurora, with its fields, its stored data and a complete example, so clients such as the Plone MCP server can write correct block data. @ericof
