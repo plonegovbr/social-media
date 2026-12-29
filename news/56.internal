@@ -1,0 +1,1 @@
+Asks for the release approval once per release instead of once per package: the Node packages are built in parallel, and `release.yml` publishes all the packages from one job. @ericof
