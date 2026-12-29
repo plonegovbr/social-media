@@ -1,0 +1,1 @@
+Upgrades Plone Aurora to 1.0.0-alpha.40, in the config dependency, the lock file, the container image, the peer dependency of the Aurora add-on and the supported version in the documentation. @ericof

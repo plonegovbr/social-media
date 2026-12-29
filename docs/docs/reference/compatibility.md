@@ -42,7 +42,7 @@ Code analysis, type checks, internationalization checks, and unit tests for the 
 | Dependency | Version |
 |---|---|
 | Volto | 19.9.0 |
-| Plone Aurora | 1.0.0-alpha.39, for `@plonegovbr/aurora-social-media` |
+| Plone Aurora | 1.0.0-alpha.40, for `@plonegovbr/aurora-social-media` |
 | Node.js | 24 |
 | React | 18, as a peer dependency |
 

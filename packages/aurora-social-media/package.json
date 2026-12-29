@@ -46,7 +46,7 @@
     "@plonegovbr/social-media": "workspace:*"
   },
   "peerDependencies": {
-    "@plone/aurora": ">=1.0.0-alpha.39 <2",
+    "@plone/aurora": ">=1.0.0-alpha.40 <2",
     "@plone/client": ">=2.0.0-alpha.17 <3",
     "@plone/components": ">=5.0.0-alpha.10 <6",
     "@plone/icons": ">=1.0.0-alpha.7 <2",
