@@ -20,7 +20,6 @@ settings = "towncrier.toml"
 name = "backend"
 type = "python-plone"
 path = "backend"
-changelog_package = "plonegovbr.socialmedia"
 
 [[app]]
 name = "volto"
@@ -32,7 +31,6 @@ changelog_package = "@plonegovbr/volto-social-media"
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
-changelog_package = "@plonegovbr/aurora-social-media"
 
 # The packages, each in packages/, and the apps that install them
 [[package]]
