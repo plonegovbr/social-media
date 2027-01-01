@@ -48,9 +48,7 @@ test = [
 # The documentation in ../docs builds with the virtual environment of this app
 docs = [
     "graphviz",
-    # linkify-it-py 3.0.0 dropped the pretest() that markdown-it-py's linkify calls
-    "linkify-it-py<3",
-    "myst-parser",
+    "myst-parser[linkify]",
     # the screenshots of ../docs, taken by ../docs/scripts/capture_screenshots.py
     "playwright",
     "plone-sphinx-theme>=1.4.3",
